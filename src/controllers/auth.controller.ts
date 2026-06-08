@@ -6,9 +6,14 @@ import { AuthRequest } from "../middleware/auth.middleware";
 
 export const signup = async (req: Request, res: Response) => {
     try {
+        if (!req.body) {
+            return res.status(400).json({
+                message: "Request body is missing"
+            });
+        }
         const { name, email, password } = req.body;
 
-        const rows = await db.query(
+        const [rows]: any = await db.query(
             "SELECT * FROM users WHERE email=?",
             [email]
         );
@@ -31,6 +36,7 @@ export const signup = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
+        console.error("Error:", error);
         res.status(500).json({
             message: "Server Error"
         });
@@ -40,6 +46,11 @@ export const signup = async (req: Request, res: Response) => {
 
 export const login = async (req: Request, res: Response) => {
     try {
+        if (!req.body) {
+            return res.status(400).json({
+                message: "Request body is missing"
+            });
+        }
         const { email, password } = req.body;
 
         const [rows]: any = await db.query(
@@ -78,6 +89,7 @@ export const login = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
+        console.error("Error:", error);
         res.status(500).json({
             message: "Server Error"
         });
